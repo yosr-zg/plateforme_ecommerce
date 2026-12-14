@@ -4,8 +4,9 @@ import { AppService } from './app.service';
 import { ProductsModule } from './products/products.module';
 import { UsersModule } from './users/users.module';
 import { ConfigModule } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
 @Module({
-  imports: [ConfigModule.forRoot(), ProductsModule, UsersModule],
+  imports: [ConfigModule.forRoot(), ProductsModule, UsersModule, MongooseModule.forRoot(process.env.MONGODB_URI ||"")],
   controllers: [AppController],
   providers: [AppService],
 })
