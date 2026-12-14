@@ -12,5 +12,20 @@ Model<UserDocument>,
 create(data: User) {
 return this.userModel.create(data);
 }
-
+findAll() {
+    return this.userModel.find().exec();
+  }
+findById(id: string) {
+  return this.userModel.findById(id).exec();
+}
+async update(id: string, updateUserDto: any) {
+  return this.userModel.findByIdAndUpdate(
+    id,
+    updateUserDto,
+    { new: true }
+  );
+}
+async remove(id: string) {
+  return this.userModel.findByIdAndDelete(id);
+}
 }
